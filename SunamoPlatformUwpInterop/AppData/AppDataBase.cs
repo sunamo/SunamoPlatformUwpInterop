@@ -144,6 +144,22 @@ public abstract partial class AppDataBase<StorageFolder, StorageFile> : IAppData
     public abstract StorageFolder GetSunamoFolder();
 
     /// <summary>
+    /// Reads the configured Sunamo root folder; a missing or empty config file (clean machine) means _Sunamo in the roaming AppData.
+    /// </summary>
+    /// <returns>The root folder path.</returns>
+    public string ReadConfiguredSunamoFolder()
+    {
+        var configFilePath = GetFolderWithAppsFiles();
+        var configured = File.Exists(configFilePath) ? File.ReadAllText(configFilePath).Trim() : string.Empty;
+
+        if (configured.Length == 0)
+            return Path.Combine(SpecialFoldersHelper.AppDataRoaming(), "_Sunamo");
+
+        if (char.IsLower(configured[0])) ThrowEx.FirstLetterIsNotUpper(configured);
+        return configured;
+    }
+
+    /// <summary>
     /// Get folder with apps files.
     /// </summary>
     /// <returns>The get folder with apps files result.</returns>

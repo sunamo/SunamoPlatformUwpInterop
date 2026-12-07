@@ -16,12 +16,7 @@ public abstract partial class AppDataBase<StorageFolder, StorageFile> : IAppData
         if (string.IsNullOrEmpty(args.AppName))
             throw new Exception("Application name is not specified.");
 
-        var result = AppData.Instance.GetFolderWithAppsFiles();
-        SunamoFolder = File.ReadAllText(result);
-        if (char.IsLower(SunamoFolder[0]))
-            ThrowEx.FirstLetterIsNotUpper(SunamoFolder);
-        if (string.IsNullOrWhiteSpace(SunamoFolder))
-            SunamoFolder = Path.Combine(SpecialFoldersHelper.AppDataRoaming(), "_Sunamo");
+        SunamoFolder = AppData.Instance.ReadConfiguredSunamoFolder();
 
         if (this is AppDataAbstractBase<StorageFolder, StorageFile>)
             RootFolder = ((AppDataAbstractBase<StorageFolder, StorageFile>)this).GetRootFolder(args.AppName);

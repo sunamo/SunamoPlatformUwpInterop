@@ -18,17 +18,7 @@ public partial class AppData : AppDataAbstractBase<string, string>
     /// Get sunamo folder.
     /// </summary>
     /// <returns>The get sunamo folder result.</returns>
-    public override string GetSunamoFolder()
-    {
-        var configFilePath = Instance.GetFolderWithAppsFiles();
-        var sunamoFolderPath = File.ReadAllText(configFilePath);
-
-        if (char.IsLower(sunamoFolderPath[0])) ThrowEx.FirstLetterIsNotUpper(sunamoFolderPath);
-
-        if (string.IsNullOrWhiteSpace(sunamoFolderPath))
-            sunamoFolderPath = Path.Combine(SpecialFoldersHelper.AppDataRoaming(), "_Sunamo");
-        return sunamoFolderPath;
-    }
+    public override string GetSunamoFolder() => ReadConfiguredSunamoFolder();
 
     /// <summary>
     /// Get file in subfolder.
